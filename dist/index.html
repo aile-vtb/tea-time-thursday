@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#382c3d">
   <title>木曜茶室｜從一個話題，聊到意想不到的地方</title>
-  <meta name="description" content="氷見アイル的雜談直播節目。從生活、遊戲、語言與旅行，跟著聊天室把一個問題慢慢聊開。從十三場存檔，找到你想加入的那段對話。">
+  <meta name="description" content="氷見アイル的雜談直播節目。從生活、遊戲、語言與旅行，跟著聊天室把一個問題慢慢聊開。從十五場存檔，找到你想加入的那段對話。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/data.js" defer></script><script src="assets/app.js" defer></script>
@@ -22,7 +22,7 @@
   <h1 id="hero-title">從一個話題，<br>聊到<span>意想不到</span><br>的地方。</h1>
   <p class="hero-description">一件捨不得丟的衣服、一款遊戲，<br class="desktop-br">或者聊天室的一個問題。<br>倒杯茶，讓話題慢慢展開。</p>
   <div class="hero-actions"><a class="button cream" href="#discover">第一次來，從這裡開始 <span aria-hidden="true">↘</span></a><a class="text-link light" href="#archive">找找以前聊過什麼 <span aria-hidden="true">↓</span></a></div>
-  <div class="hero-bottom"><span>生活・遊戲・語言・創作・旅行</span><span>13 場存檔，一起翻翻看</span></div></div>
+  <div class="hero-bottom"><span>生活・遊戲・語言・創作・旅行</span><span>15 場存檔，一起翻翻看</span></div></div>
   <div class="tea-art" aria-hidden="true">
   <svg viewBox="0 0 580 580" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="teaGlow"><stop stop-color="#c5a67f"/><stop offset="1" stop-color="#a67a64"/></radialGradient><pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#fff" opacity=".15"/></pattern></defs>
   <circle cx="300" cy="280" r="218" fill="url(#teaGlow)"/><circle cx="300" cy="280" r="218" fill="url(#grain)"/>
@@ -56,19 +56,19 @@
   <div class="results-bar"><p id="result-count" aria-live="polite"></p><button class="text-button" id="clear-filters" type="button" hidden>清除篩選 <span aria-hidden="true">×</span></button></div>
   <div class="episode-grid" id="episodes"></div>
   <div class="empty-state" id="empty" hidden><span aria-hidden="true">☕</span><h3>這次還沒找到相近的話題。</h3><p>換個詞，或回到全部場次繼續看看。</p><button class="button dark" id="empty-clear" type="button">顯示全部場次</button></div>
-  <noscript><p>請啟用 JavaScript，即可搜尋這十三場的話題與時間連結。也可直接在 <a href="https://www.youtube.com/watch?v=xg_uz59fcgI">YouTube 看一場節目</a>。</p></noscript>
+  <noscript><p>請啟用 JavaScript，即可搜尋這十五場的話題與時間連結。也可直接在 <a href="https://www.youtube.com/watch?v=xg_uz59fcgI">YouTube 看一場節目</a>。</p></noscript>
 </section>
 
 <section class="notes-section" id="numbers" aria-labelledby="notes-title"><div class="container section">
-  <div class="section-heading"><div><div class="section-label">04 / NOTES FROM THE CONVERSATIONS</div><h2 id="notes-title">茶室的小筆記。</h2></div><p>從這十三場，<br>多認識一點聊天的模樣。</p></div>
-  <div class="number-strip"><div><strong>13<span>場</span></strong><p>這次整理的直播存檔</p></div><div><strong>37<span>小時 47 分</span></strong><p>完整片長，包含等待與休息</p></div><div><strong id="topic-total">158<span>段</span></strong><p>整理出的話題與節目段落</p></div></div>
+  <div class="section-heading"><div><div class="section-label">04 / NOTES FROM THE CONVERSATIONS</div><h2 id="notes-title">茶室的小筆記。</h2></div><p>從這十五場，<br>多認識一點聊天的模樣。</p></div>
+  <div class="number-strip"><div><strong>15<span>場</span></strong><p>這次整理的直播存檔</p></div><div><strong>43<span>小時 42 分</span></strong><p>完整片長，包含等待與休息</p></div><div><strong id="topic-total">191<span>段</span></strong><p>整理出的話題與節目段落</p></div></div>
   <div class="data-tabs" role="tablist" aria-label="茶室小筆記"><button id="tab-topics" type="button" role="tab" aria-controls="panel-topics" aria-selected="true" tabindex="0" data-tab="topics">都聊了哪些方向</button><button id="tab-rhythm" type="button" role="tab" aria-controls="panel-rhythm" aria-selected="false" tabindex="-1" data-tab="rhythm">聊天的節奏</button><button id="tab-phrases" type="button" role="tab" aria-controls="panel-phrases" aria-selected="false" tabindex="-1" data-tab="phrases">常出現的說法</button></div>
   <div class="data-panel" id="panel-topics" role="tabpanel" aria-labelledby="tab-topics" tabindex="0"><div class="data-intro"><h3>話題有重疊，對話也會轉彎。</h3><p>按段落摘要整理的分類。一段可以同時談生活與遊戲；數量是話題段落數，並不代表各類占用的時間。</p></div><div id="category-chart" class="bar-chart"></div></div>
-  <div class="data-panel" id="panel-rhythm" role="tabpanel" aria-labelledby="tab-rhythm" tabindex="0" hidden><div class="data-intro"><h3>開口時的節奏，和整場發言量分開看。</h3><p>在這些存檔中，通過篩選的本人中文發言，約為每分鐘 <strong id="pace-range"></strong> 字（按發言時段計）。這個口徑容許相鄰本人字詞之間兩秒內的空檔；排除了無法辨別來源、低信心及部分非中文片段。</p></div><div class="table-scroll"><table id="rhythm-table"><caption class="sr-only">十三場節奏與有效字詞比例比較</caption></table></div><p class="data-footnote">「有效字詞比例」以辨識到的字詞時間為分母，表示有多少通過本人或 TTS 分類與轉錄篩選。它不是轉錄準確率，也不是全場有聲音的比例。#249、#237、#233、#230 排除較多，跨場比較需保守。</p></div>
+  <div class="data-panel" id="panel-rhythm" role="tabpanel" aria-labelledby="tab-rhythm" tabindex="0" hidden><div class="data-intro"><h3>開口時的節奏，和整場發言量分開看。</h3><p>在這些存檔中，通過篩選的本人中文發言，約為每分鐘 <strong id="pace-range"></strong> 字（按發言時段計）。這個口徑容許相鄰本人字詞之間兩秒內的空檔；排除了無法辨別來源、低信心及部分非中文片段，也排除另列的錄音與清唱脈絡。</p></div><div class="table-scroll"><table id="rhythm-table"><caption class="sr-only">十五場節奏與有效字詞比例比較</caption></table></div><p class="data-footnote">「有效字詞比例」以辨識到的字詞時間為分母，表示有多少通過本人或 TTS 分類與轉錄篩選。它不是轉錄準確率，也不是全場有聲音的比例。#249、#237、#233、#230、#228、#227 排除較多，跨場比較需保守。</p></div>
   <div class="data-panel" id="panel-phrases" role="tabpanel" aria-labelledby="tab-phrases" tabindex="0" hidden><div class="data-intro"><h3>接下一句，也重新說清楚。</h3><p>「就是」、「所以」、「因為」……常出現在說明、舉例與補充條件時。下列為預先選定表達清單的文字頻率，並非所有詞語的排行。</p></div><div id="phrase-chart" class="bar-chart"></div><p class="data-footnote">以每一千個本人有效中文字中的出現次數計。相同字詞可能用於不同目的，不能一概當作口頭贅詞；自動轉錄也常省略「嗯、呃」與重複音節。</p></div>
-  <details class="method"><summary>這些摘要和數字，是怎麼來的？ <span aria-hidden="true">＋</span></summary><div class="method-body"><p>本頁以 #257.5、#256、#254、#252、#249、#247、#244、#243、#240、#237、#235、#233、#230 共十三支公開 YouTube 存檔整理，涵蓋 2026 年 8 至 12 月的部分場次。這是一個有限的節目切面，並非完整節目目錄。</p><p>話題與回顧根據本機自動逐字稿整理，段落起點為概略位置；專有名詞、原話與聲音來源可能辨識錯誤。本人與 TTS 採自動聲音分群推定，尚未完成逐段人工聽校；親口讀留言也可能包含在本人發言中。感興趣的內容，請以原片為準。</p><p>本頁描述節目如何展開對話，不查核每一項直播中的知識主張，也不以語速判斷節目品質、人氣或觀眾滿意度。整理日期：2026-12-08。</p><div class="download-links"><a href="files/program-data.json" download>本頁資料 JSON ↗</a><a href="files/影片比較.csv" download>影片統計 CSV ↗</a><a href="files/每五分鐘.csv" download>每五分鐘統計 CSV ↗</a><a href="files/常用語.csv" download>常用表達 CSV ↗</a><a href="files/話題.csv" download>話題整理 CSV ↗</a></div></div></details>
+  <details class="method"><summary>這些摘要和數字，是怎麼來的？ <span aria-hidden="true">＋</span></summary><div class="method-body"><p>本頁以 #257.5、#256、#254、#252、#249、#247、#244、#243、#240、#237、#235、#233、#230、#228、#227 共十五支公開 YouTube 存檔整理，涵蓋 2026 年 8 至 12 月的部分場次。這是一個有限的節目切面，並非完整節目目錄。</p><p>話題與回顧根據本機自動逐字稿整理，段落起點為概略位置；專有名詞、原話與聲音來源可能辨識錯誤。本人與 TTS 採自動聲音分群推定，尚未完成逐段人工聽校；親口讀留言也可能包含在本人發言中。#228 的 0:00–40:00 錄音準備及 2:13:40 至片尾的清唱、素材檢查時段整段排除於說話統計，包含其中穿插的談話；完整片長仍保留於每直播分鐘的分母。感興趣的內容，請以原片為準。</p><p>本頁描述節目如何展開對話，不查核每一項直播中的知識主張，也不以語速判斷節目品質、人氣或觀眾滿意度。整理日期：2026-12-09。</p><div class="download-links"><a href="files/program-data.json" download>本頁資料 JSON ↗</a><a href="files/影片比較.csv" download>影片統計 CSV ↗</a><a href="files/每五分鐘.csv" download>每五分鐘統計 CSV ↗</a><a href="files/常用語.csv" download>常用表達 CSV ↗</a><a href="files/話題.csv" download>話題整理 CSV ↗</a></div></div></details>
 </div></section>
 <section class="closing container"><p class="eyebrow">THE NEXT CONVERSATION IS WAITING</p><h2>找到一個好奇的題目，<br>就有了坐下來的理由。</h2><a class="button dark" href="#archive">再翻翻往期內容 <span aria-hidden="true">↑</span></a></section>
 </main>
-<footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">木</span><span>木曜茶室<small>WITH 氷見アイル</small></span></a><p>從十三場對話，開始認識這間茶室。<br><small>節目介紹與存檔回顧・2026 年 12 月整理</small></p><a href="#main">回到上方 ↑</a></div></footer>
+<footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">木</span><span>木曜茶室<small>WITH 氷見アイル</small></span></a><p>從十五場對話，開始認識這間茶室。<br><small>節目介紹與存檔回顧・2026 年 12 月整理</small></p><a href="#main">回到上方 ↑</a></div></footer>
 </body></html>
