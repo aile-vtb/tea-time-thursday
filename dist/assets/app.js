@@ -43,7 +43,7 @@
     }).filter(x=>x.show);
     if($('sort').value==='oldest')rows.reverse();
     const topicCount=rows.reduce((n,x)=>n+x.matching.filter(t=>t.discoverable).length,0);
-    $('result-count').textContent=query||active!=='all'?`${rows.length} 場節目 · ${topicCount} 段相符話題${query?' · 搜尋「'+query+'」':''}`:`共 ${D.episodes.length} 場節目 · 從 #257.5 回到 #235`;
+    $('result-count').textContent=query||active!=='all'?`${rows.length} 場節目 · ${topicCount} 段相符話題${query?' · 搜尋「'+query+'」':''}`:`共 ${D.episodes.length} 場節目 · 從 #${D.episodes[0].episode} 回到 #${D.episodes.at(-1).episode}`;
     $('clear-filters').hidden=!query&&active==='all';
     $('empty').hidden=rows.length>0;
     $('episodes').innerHTML=rows.map(({e,matching,episodeMatches})=>{

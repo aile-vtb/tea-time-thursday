@@ -24,5 +24,6 @@ to tea-time-thursday in Cloudflare Workers Builds, with npm run stage as the bui
 and npx wrangler deploy as the deploy command. Authentication is managed by Cloudflare.
 GitHub Pages is not used for the otoge.live/ttt/ path deployment.
 
-The content uses eleven public stream archives and automatically generated transcripts.
+The content uses public stream archives and automatically generated transcripts.
+Completed editions are compared together as one series, without processing-batch cohorts.
 Topic summaries and metrics retain the limitations documented on the website.
