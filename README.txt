@@ -1,0 +1,27 @@
+木曜茶室網站
+Public URL: https://otoge.live/ttt/
+
+dist/ contains the standalone public website. Open dist/index.html for offline preview.
+src/worker.js serves only /ttt and /ttt/*; /ttt redirects to /ttt/.
+scripts/stage.mjs copies the explicit public-file allowlist into .wrangler/public/ttt/.
+wrangler.jsonc declares the two routes. Existing otoge.live Pages, API and other paths remain separate.
+
+Development:
+  npm ci
+  npm run check
+  npm run dev
+
+Deploy from this repository:
+  npm run deploy
+
+If process-level CF_API_TOKEN or CLOUDFLARE_API_TOKEN belongs to a different service,
+clear it for this process before using your existing Wrangler OAuth login.
+Do not commit access tokens, .env, .wrangler, audio, ASR intermediates or node_modules.
+
+GitHub -> Cloudflare automatic deployment can be enabled by connecting this repository
+to mokuyo-tearoom in Cloudflare Workers Builds, with npm run stage as the build command
+and npx wrangler deploy as the deploy command. Authentication is managed by Cloudflare.
+GitHub Pages is not used for the otoge.live/ttt/ path deployment.
+
+The content uses eleven public stream archives and automatically generated transcripts.
+Topic summaries and metrics retain the limitations documented on the website.

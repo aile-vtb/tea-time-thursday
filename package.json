@@ -1,0 +1,14 @@
+{
+  "name": "mokuyo-tearoom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "木曜茶室節目介紹與十一場存檔回顧，部署至 otoge.live/ttt/",
+  "scripts": {
+    "stage": "node scripts/stage.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "npm run stage && wrangler dev",
+    "deploy": "npm run check && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.71.0" }
+}
