@@ -2,7 +2,8 @@
 Public URL: https://otoge.live/ttt/
 
 dist/ contains the standalone public website. Open dist/index.html for offline preview.
-src/worker.js serves only /ttt and /ttt/*; /ttt redirects to /ttt/.
+src/worker.js serves /ttt and /ttt/*; /ttt redirects to /ttt/, including query strings.
+The /ttt* route also covers query strings on /ttt; other matching paths pass through to the existing origin.
 scripts/stage.mjs copies the explicit public-file allowlist into .wrangler/public/ttt/.
 wrangler.jsonc declares the two routes. Existing otoge.live Pages, API and other paths remain separate.
 
@@ -19,7 +20,7 @@ clear it for this process before using your existing Wrangler OAuth login.
 Do not commit access tokens, .env, .wrangler, audio, ASR intermediates or node_modules.
 
 GitHub -> Cloudflare automatic deployment can be enabled by connecting this repository
-to mokuyo-tearoom in Cloudflare Workers Builds, with npm run stage as the build command
+to tea-time-thursday in Cloudflare Workers Builds, with npm run stage as the build command
 and npx wrangler deploy as the deploy command. Authentication is managed by Cloudflare.
 GitHub Pages is not used for the otoge.live/ttt/ path deployment.
 

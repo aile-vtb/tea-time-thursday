@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mokuyo-tearoom",
+  "name": "tea-time-thursday",
   "main": "src/worker.js",
   "compatibility_date": "2026-03-01",
   "workers_dev": true,
@@ -10,7 +10,7 @@
     "run_worker_first": true
   },
   "routes": [
-    { "pattern": "otoge.live/ttt", "zone_name": "otoge.live" },
+    { "pattern": "otoge.live/ttt*", "zone_name": "otoge.live" },
     { "pattern": "otoge.live/ttt/*", "zone_name": "otoge.live" }
   ]
 }
