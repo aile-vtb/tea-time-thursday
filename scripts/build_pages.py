@@ -13,6 +13,17 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def headline_html(text):
+    """Keep sentence punctuation with its sentence; escape copy before adding breaks."""
+    lines = []
+    start = 0
+    for boundary in re.finditer(r'(?:[。！？!?]+|(?<!\d)\.(?=\s|$))[」』”’）)]*', text):
+        lines.append(text[start:boundary.end()].strip())
+        start = boundary.end()
+    lines.append(text[start:].strip())
+    return '<br>'.join(html.escape(line, quote=True) for line in lines if line)
+
+
 def render():
     site = load(ROOT / 'content/site.json')
     data = load(DIST / 'files/program-data.json')
@@ -40,12 +51,12 @@ def render():
         '__HOST_HEADING__': esc(site['host_heading']),
         '__HOST_INVITATION__': esc(site['host_invitation']),
         '__HOST_NAME__': esc(site['host_name']), '__HOST_BIO__': esc(site['host_bio']),
-        '__TWITCH__': esc(site['twitch_url']), '__YOUTUBE__': esc(site['youtube_url']),
+        '__TWITCH__': esc(site['twitch_url']), '__YOUTUBE__': esc(site['youtube_url']), '__X__': esc(site['x_url']),
         '__LATEST_EPISODE__': esc(latest['episode']),
         '__LATEST_DATE__': f"{latest['date'][:4]}.{latest['date'][4:6]}.{latest['date'][6:8]}",
         '__LATEST_HEADLINE__': esc(latest['headline']), '__LATEST_SUMMARY__': esc(latest['summary']),
         '__LATEST_VIDEO__': video(topics[0]['start']),
-        '__LATEST_TOPICS__': ''.join(f'<li><a href="{video(t["start"])}" target="_blank" rel="noopener noreferrer"><span class="latest-time">{time(t["start"])}</span><span>{esc(headlines.get(t["id"], t["title"]))}</span><span aria-hidden="true">↗</span></a></li>' for t in topics),
+        '__LATEST_TOPICS__': ''.join(f'<li><a href="{video(t["start"])}" target="_blank" rel="noopener noreferrer"><span class="latest-time">{time(t["start"])}</span><span class="latest-topic-title">{headline_html(headlines.get(t["id"], t["title"]))}</span><span aria-hidden="true">↗</span></a></li>' for t in topics),
         '__COUNT__': str(count), '__COUNT_ZH__': count_zh,
         '__HOURS__': str(data['summary']['total_seconds'] // 3600),
         '__MINUTES__': str(data['summary']['total_seconds'] // 60 % 60),
@@ -69,7 +80,7 @@ def render():
             scripts += '<script src="../assets/data.js" defer></script><script src="../assets/app.js" defer></script>'
         return f'''<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#303b3a"><title>{title}</title><meta name="description" content="{esc(description)}"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/redesign.css">{scripts}</head>
-<body data-page="{'archive' if archive else 'home'}"><a class="skip" href="#main">跳至主要內容</a><header class="site-header"><div class="header-inner"><a class="brand" href="{home}" aria-label="木曜茶室首頁"><span class="brand-mark" aria-hidden="true">木</span><span>木曜茶室<small>TEA-TIME-THURSDAY</small></span></a><nav aria-label="主要導覽">{nav}</nav><a class="header-link" href="{esc(site['twitch_url'])}" target="_blank" rel="noopener noreferrer">到 Twitch 坐坐 ↗</a></div></header>
+<body data-page="{'archive' if archive else 'home'}"><a class="skip" href="#main">跳至主要內容</a><header class="site-header"><div class="header-inner"><a class="brand" href="{home}" aria-label="木曜茶室首頁"><span>木曜茶室<small>{esc(site["english_name"])}</small></span></a><nav aria-label="主要導覽">{nav}</nav><a class="header-link" href="{esc(site['twitch_url'])}" target="_blank" rel="noopener noreferrer">到 Twitch 坐坐 ↗</a></div></header>
 <main id="main">{body}</main><footer><div class="container footer-inner"><a class="brand" href="{home}"><span>木曜茶室<small>WITH 氷見アイル</small></span></a><p>拿杯飲料，找個位子，一起聊聊。<br><small>節目介紹・往期回顧與數據</small></p><div class="footer-channels"><a href="{esc(site['twitch_url'])}" target="_blank" rel="noopener noreferrer">Twitch ↗</a><a href="{esc(site['youtube_url'])}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></footer></body></html>'''
 
     home = (ROOT / 'templates/home.html').read_text(encoding='utf-8')
