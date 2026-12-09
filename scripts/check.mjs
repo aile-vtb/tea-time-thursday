@@ -20,8 +20,15 @@ try {
  globalThis.fetch=async request=>new Response('Existing origin: '+new URL(request.url).pathname);
  for(const p of ['/','/iidx','/tttt','/ttt-extra','/ttt2/'])assert.equal(await(await worker.fetch(new Request('https://otoge.live'+p),mock)).text(),'Existing origin: '+p);
 } finally { globalThis.fetch=originalFetch; }
-for(const p of ['/ttt/','/ttt/assets/app.js','/ttt/files/話題.csv'])assert.equal((await worker.fetch(new Request('https://otoge.live'+p),mock)).status,200);
+for(const p of ['/ttt/','/ttt/archive/','/ttt/assets/app.js','/ttt/files/話題.csv'])assert.equal((await worker.fetch(new Request('https://otoge.live'+p),mock)).status,200);
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())out.push(...await walk(p));else out.push(p);}return out;}
 const staged=(await walk(path.join(root,'.wrangler/public/ttt'))).map(p=>path.relative(path.join(root,'.wrangler/public/ttt'),p).replaceAll('\\','/')).sort();
 assert.deepEqual(staged,[...files].sort());
+const home=await readFile(path.join(root,'dist/index.html'),'utf8');
+const archive=await readFile(path.join(root,'dist/archive/index.html'),'utf8');
+assert.ok(home.includes('data-page="home"') && home.includes('最新收錄'));
+assert.ok(home.includes('assets/ttt_logo.png') && home.includes('assets/profile_logo.png'));
+assert.ok(!home.includes('id="numbers"'));
+assert.ok(archive.includes('data-page="archive"') && archive.includes('id="numbers"'));
+assert.ok(archive.includes('../assets/app.js') && archive.includes('../files/program-data.json'));
 console.log('PASS: route boundaries, slash redirect, 19 episodes through #221, public-file allowlist');

@@ -1,7 +1,22 @@
 木曜茶室網站
 Public URL: https://otoge.live/ttt/
 
-dist/ contains the standalone public website. Open dist/index.html for offline preview.
+dist/ contains the standalone two-page public website. Open dist/index.html for offline preview.
+Homepage: /ttt/ ; archive and analysis: /ttt/archive/ .
+The homepage and archive share the same collected-episode dataset; building or checking does not deploy changes.
+
+Content and rebuilds:
+  content/site.json owns the show introduction, host profile, official links and curated topic selection.
+  profile_logo.png and ttt_logo.png are the supplied source images; preserve the originals and credits.
+  templates/ owns the homepage and archive markup.
+  scripts/build_pages.py renders both pages from dist/files/program-data.json using Python 3.10+ (standard library only).
+  npm run build
+  npm run check
+Both commands are local. The analysis pipeline also invokes build_pages.py after refreshing shared data.
+The homepage selects the latest collected edition by archive date; it does not fetch the latest YouTube stream.
+Old homepage #episode-N, #discover, #archive and #numbers links redirect to the archive, preserving query and fragment.
+Both pages also support direct file opening; navigation.js resolves directory links to index.html in file mode.
+
 src/worker.js serves /ttt and /ttt/*; /ttt redirects to /ttt/, including query strings.
 The /ttt* route also covers query strings on /ttt; other matching paths pass through to the existing origin.
 scripts/stage.mjs copies the explicit public-file allowlist into .wrangler/public/ttt/.
