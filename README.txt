@@ -7,6 +7,8 @@ The homepage and archive share the same collected-episode dataset; building or c
 
 Content and rebuilds:
   content/site.json owns the show introduction, host profile, official links and curated topic selection.
+  It also owns the weekly schedule and homepage-only topic_headlines keyed by video/topic ID.
+  Follow content/EDITORIAL.md when composing new featured-topic headlines from the transcript; the renderer applies curated copy without inventing answers.
   profile_logo.png and ttt_logo.png are the supplied source images; preserve the originals and credits.
   templates/ owns the homepage and archive markup.
   scripts/build_pages.py renders both pages from dist/files/program-data.json using Python 3.10+ (standard library only).

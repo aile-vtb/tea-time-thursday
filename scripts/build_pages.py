@@ -25,6 +25,7 @@ def render():
         topics = [t for t in latest['topics'] if t['discoverable'] and not any(r in ['開場', '收尾', '資訊告知', '共同梗'] for r in t.get('roles', []))][:3]
     if len(topics) != 3:
         raise ValueError('The latest edition needs three substantive topic links')
+    headlines = site.get('topic_headlines', {}).get(latest['id'], {})
     esc = lambda text: html.escape(str(text), quote=True)
     video = lambda start: f"https://www.youtube.com/watch?v={latest['id']}&amp;t={int(start)}s"
     time = lambda sec: f'{int(sec)//3600}:{int(sec)//60%60:02}:{int(sec)%60:02}' if sec >= 3600 else f'{int(sec)//60:02}:{int(sec)%60:02}'
@@ -35,13 +36,16 @@ def render():
     date_range = f'{dates[0][:4]} 年 {int(dates[0][4:6])} 至 {int(dates[-1][4:6])} 月' if dates[0][:4] == dates[-1][:4] else f'{dates[0][:4]}.{dates[0][4:6]} 至 {dates[-1][:4]}.{dates[-1][4:6]}'
     replacements = {
         '__TAGLINE__': esc(site['tagline']), '__INTRO__': esc(site['intro']),
+        '__SCHEDULE__': esc(site['schedule']),
+        '__HOST_HEADING__': esc(site['host_heading']),
+        '__HOST_INVITATION__': esc(site['host_invitation']),
         '__HOST_NAME__': esc(site['host_name']), '__HOST_BIO__': esc(site['host_bio']),
         '__TWITCH__': esc(site['twitch_url']), '__YOUTUBE__': esc(site['youtube_url']),
         '__LATEST_EPISODE__': esc(latest['episode']),
         '__LATEST_DATE__': f"{latest['date'][:4]}.{latest['date'][4:6]}.{latest['date'][6:8]}",
         '__LATEST_HEADLINE__': esc(latest['headline']), '__LATEST_SUMMARY__': esc(latest['summary']),
         '__LATEST_VIDEO__': video(topics[0]['start']),
-        '__LATEST_TOPICS__': ''.join(f'<li><a href="{video(t["start"])}" target="_blank" rel="noopener noreferrer"><span class="latest-time">{time(t["start"])}</span><span>{esc(t["title"])}</span><span aria-hidden="true">↗</span></a></li>' for t in topics),
+        '__LATEST_TOPICS__': ''.join(f'<li><a href="{video(t["start"])}" target="_blank" rel="noopener noreferrer"><span class="latest-time">{time(t["start"])}</span><span>{esc(headlines.get(t["id"], t["title"]))}</span><span aria-hidden="true">↗</span></a></li>' for t in topics),
         '__COUNT__': str(count), '__COUNT_ZH__': count_zh,
         '__HOURS__': str(data['summary']['total_seconds'] // 3600),
         '__MINUTES__': str(data['summary']['total_seconds'] // 60 % 60),
@@ -57,7 +61,7 @@ def render():
         home = '../' if archive else './'
         archive_url = './' if archive else 'archive/'
         title = '往期回顧與數據｜木曜茶室' if archive else '木曜茶室｜氷見アイル的雜談時間'
-        description = '搜尋木曜茶室往期聊過的內容，從話題時間連結開始聽，也看看聊天的節奏與常用表達。' if archive else site['intro']
+        description = '搜尋木曜茶室往期聊過的內容，從話題時間連結開始聽，也看看聊天的節奏與常用表達。' if archive else site['intro'] + '節目時間：' + site['schedule'] + '。'
         nav = f'<a href="{home}"' + (' aria-current="page"' if not archive else '') + '>認識木曜茶室</a>'
         nav += f'<a href="{archive_url}"' + (' aria-current="page"' if archive else '') + '>往期回顧與數據</a>'
         scripts = f'<script src="{prefix}assets/navigation.js" defer></script>'

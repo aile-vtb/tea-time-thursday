@@ -28,6 +28,7 @@ footer{background:#e9f0e9;border-color:var(--line)}
 .show-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;box-shadow:0 10px 30px #283b3220}
 .show-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;padding-top:46px;align-items:start}
 .show-intro h2{font-size:34px;line-height:1.6;max-width:360px;margin-top:12px}
+.show-schedule{display:inline-block;margin-top:18px;padding:5px 13px;background:#f5e5b2;border:1px solid #d6c186;border-radius:3px;font-size:14px;font-weight:600;color:#4b482f}
 .intro-copy{font-size:16px;line-height:2.05}
 .intro-copy .inline-link{margin-top:20px}
 .latest-section{background:#e8f0ea;border-block:1px solid #d5e0d6}
