@@ -5,7 +5,9 @@ import worker from '../src/worker.js';
 import {root,files,stage} from './stage.mjs';
 await stage();
 const data=JSON.parse(await readFile(path.join(root,'dist/files/program-data.json'),'utf8'));
-assert.equal(data.episodes.length,19);
+assert.equal(data.episodes.length, data.summary.video_count);
+assert.equal(new Set(data.episodes.map(e=>e.id)).size,data.episodes.length);
+assert.ok(data.episodes.some(e=>e.id==='3QWeo-LR6Zg' && e.episode==='262'));
 assert.ok(data.episodes.reduce((n,e)=>n+e.topics.length,0)>224);
 assert.deepEqual(data.episodes.slice(-2).map(e=>e.episode),['223','221']);
 
@@ -31,4 +33,4 @@ assert.ok(home.includes('assets/ttt_logo.png') && home.includes('assets/profile_
 assert.ok(!home.includes('id="numbers"'));
 assert.ok(archive.includes('data-page="archive"') && archive.includes('id="numbers"'));
 assert.ok(archive.includes('../assets/app.js') && archive.includes('../files/program-data.json'));
-console.log('PASS: route boundaries, slash redirect, 19 episodes through #221, public-file allowlist');
+console.log('PASS: route boundaries, slash redirect, archive count, unique episode IDs, public-file allowlist');

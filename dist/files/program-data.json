@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09",
+  "version": "2026-12-19",
   "categories": [
     {
       "id": "life",
@@ -31,6 +31,328 @@
     }
   ],
   "episodes": [
+    {
+      "id": "3QWeo-LR6Zg",
+      "episode": "262",
+      "headline": "從瑪利歐速通，聊到人怎麼使用 AI",
+      "kicker": "一場雜談從玩家自訂規則，延伸到創作者用工具的判斷，以及想帶給日本觀眾的台灣故事。",
+      "summary": "從 RTA 的玩法開場，店長以初代《超級瑪利歐兄弟》拆解速通影片裡看似停頓的操作，接著聊到玩家為什麼願意反覆挑戰同一款遊戲。話題轉向創作時，他拿自行開發作曲工具的例子，區分用 AI 做工具與讓 AI 代替創作者決定。中後段圍繞虛擬身分、信任和求助，最後回到新片：為什麼想透過日本觀眾熟悉的《動物森友會》，介紹台灣 Threads 上的互助文化？",
+      "note": "片頭等待較長，約 18 分鐘正式開場。速通示範、聊天室留言和創作討論相互穿插，也有外語及案例轉述；話題邊界近似。個案與科技推演反映節目當下的討論，不視為已查核的事實。 英語收尾及抽查未達門檻的片段，已保守排除於中文語速統計。",
+      "date": "20261217",
+      "duration": 10077,
+      "topics": [
+        {
+          "start": 0,
+          "end": 1075,
+          "title": "片頭至正式開場",
+          "roles": [
+            "片頭／等待"
+          ],
+          "points": [],
+          "categories": [
+            "stream"
+          ],
+          "id": "262-0",
+          "discoverable": false
+        },
+        {
+          "start": 1075,
+          "end": 1190,
+          "title": "開場與聊天室招呼",
+          "roles": [
+            "開場"
+          ],
+          "points": [],
+          "categories": [
+            "stream"
+          ],
+          "id": "262-1",
+          "discoverable": false
+        },
+        {
+          "start": 1190,
+          "end": 1528,
+          "title": "從 RTA 聊到玩家自己訂規則",
+          "roles": [
+            "概念說明"
+          ],
+          "points": [
+            "把 RTA 說成以實際經過時間計算的速通挑戰。",
+            "當玩家熟悉原本的過關方式後，也會加上限制或把不同遊戲串成一個挑戰。"
+          ],
+          "categories": [
+            "games"
+          ],
+          "id": "262-2",
+          "discoverable": true
+        },
+        {
+          "start": 1528,
+          "end": 2239,
+          "title": "初代《超級瑪利歐兄弟》還能快多少？",
+          "roles": [
+            "案例討論"
+          ],
+          "points": [
+            "一起看初代《超級瑪利歐兄弟》的競速影片，留意看似停頓、實際在等週期的操作。",
+            "用影片中的人類成績與工具輔助速通（TAS）作比較，聊到剩下的改善空間。"
+          ],
+          "categories": [
+            "games"
+          ],
+          "id": "262-3",
+          "discoverable": true
+        },
+        {
+          "start": 2239,
+          "end": 2595,
+          "title": "不是每段都能快：從《黑夜君臨》看速通限制",
+          "roles": [
+            "案例討論"
+          ],
+          "points": [
+            "縮圈等流程有固定時間，頭目戰的速度才更受路線和操作影響。",
+            "聊到種子、裝備和隊伍分工如何影響一次挑戰。"
+          ],
+          "categories": [
+            "games"
+          ],
+          "id": "262-4",
+          "discoverable": true
+        },
+        {
+          "start": 2595,
+          "end": 3153,
+          "title": "玩遊戲是在追求什麼？",
+          "roles": [
+            "觀點討論"
+          ],
+          "points": [
+            "從計時賽一路聊到玩家反覆挑戰同一款老遊戲的樂趣。",
+            "反問如果人人都能做出自己想玩的遊戲，是否還會想買別人的作品。"
+          ],
+          "categories": [
+            "games",
+            "creative"
+          ],
+          "id": "262-5",
+          "discoverable": true
+        },
+        {
+          "start": 3153,
+          "end": 3759,
+          "title": "AI 進到創作流程後，創作者怎麼選工具？",
+          "roles": [
+            "創作經驗"
+          ],
+          "points": [
+            "談到自己製作影片時把部分輔助工作交給 AI，也追問這些工具在自己流程裡該放在哪。",
+            "從做遊戲、虛擬形象一路聊到 AI 可以幫忙的環節與仍由人做的決定。"
+          ],
+          "categories": [
+            "creative"
+          ],
+          "id": "262-6",
+          "discoverable": true
+        },
+        {
+          "start": 3759,
+          "end": 4202,
+          "title": "用 AI 做作曲工具，等於用 AI 作曲嗎？",
+          "roles": [
+            "案例討論"
+          ],
+          "points": [
+            "舉自行做音樂工作站、開發取樣外掛為例，拆開製作工具與使用工具兩件事。",
+            "追問成品有多少取決於創作者的判斷，以及觀眾到底是為了看什麼而留下。"
+          ],
+          "categories": [
+            "creative",
+            "ideas"
+          ],
+          "id": "262-7",
+          "discoverable": true
+        },
+        {
+          "start": 4202,
+          "end": 5609,
+          "title": "從 AI 預判聊到虛擬世界",
+          "roles": [
+            "思想實驗"
+          ],
+          "points": [
+            "拿日常察言觀色比擬預判，再用科幻作品想像人移居數位世界的可能性。",
+            "這段是思想實驗，不是對現有技術能力的判定。"
+          ],
+          "categories": [
+            "ideas",
+            "creative"
+          ],
+          "id": "262-8",
+          "discoverable": true
+        },
+        {
+          "start": 5609,
+          "end": 6426,
+          "title": "眼前的主播是本人嗎？",
+          "roles": [
+            "思想實驗"
+          ],
+          "points": [
+            "討論記熟喜好、模仿說話方式，能不能成為可靠的身份證明。",
+            "把真假問題連回長期互動中的信任，也談到模仿逝者的聲音不能把人帶回來。"
+          ],
+          "categories": [
+            "ideas",
+            "stream"
+          ],
+          "id": "262-9",
+          "discoverable": true
+        },
+        {
+          "start": 6426,
+          "end": 7085,
+          "title": "遇到校園霸凌時，誰能接住求助的人？",
+          "roles": [
+            "議題討論"
+          ],
+          "points": [
+            "從一則網路轉述切入，主播質疑把故事當成已證實的個案。",
+            "討論校內求助不被受理時，為什麼還需要可相信的大人與校外支援。"
+          ],
+          "categories": [
+            "ideas"
+          ],
+          "id": "262-10",
+          "discoverable": true
+        },
+        {
+          "start": 7085,
+          "end": 8880,
+          "title": "從網路爭議聊到求助與信任",
+          "roles": [
+            "議題討論"
+          ],
+          "points": [],
+          "categories": [
+            "ideas"
+          ],
+          "id": "262-11",
+          "discoverable": false
+        },
+        {
+          "start": 8880,
+          "end": 9355,
+          "title": "收尾前的靴子、服飾和宵夜閒聊",
+          "roles": [
+            "聊天室互動"
+          ],
+          "points": [
+            "從一雙穿了幾年的靴子聊到整理、贈送和尺寸，再回到直播後要吃什麼。"
+          ],
+          "categories": [
+            "life",
+            "stream"
+          ],
+          "id": "262-12",
+          "discoverable": true
+        },
+        {
+          "start": 9355,
+          "end": 9498,
+          "title": "為什麼用日文介紹台灣的「動森島民」？",
+          "roles": [
+            "創作回顧"
+          ],
+          "points": [
+            "希望日本觀眾認識台灣當代生活與網路文化，不只停留在既有印象。",
+            "選了日本觀眾熟悉的動森當入口，分享在台灣 Threads 觀察到的互助故事。"
+          ],
+          "categories": [
+            "creative",
+            "language"
+          ],
+          "id": "262-13",
+          "discoverable": true
+        },
+        {
+          "start": 9498,
+          "end": 10077,
+          "title": "回顧今晚與直播安排",
+          "roles": [
+            "收尾"
+          ],
+          "points": [],
+          "categories": [
+            "stream"
+          ],
+          "id": "262-14",
+          "discoverable": false
+        }
+      ],
+      "evidence": [
+        {
+          "start": 1959,
+          "label": "速通的節奏",
+          "quote": "「你看他剛剛其實煞停了一下，那個不是失誤。」",
+          "note": "討論為什麼畫面上看似減速，卻可能是為了配合關卡的時間週期。"
+        },
+        {
+          "start": 3759,
+          "label": "工具與作品",
+          "quote": "「你真的用這個 AI 做出來的樂器去做音樂，這樣子算是 AI 音樂嗎？」",
+          "note": "以音樂工具為例，將工具的製作和人的創作選擇分開討論。"
+        },
+        {
+          "start": 9388,
+          "label": "給日本觀眾的台灣故事",
+          "quote": "「到底台灣有什麼東西是會讓日本人喜歡的？」",
+          "note": "這個問題帶出 Threads 島民影片的製作動機。"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "就是",
+          "count": 184
+        },
+        {
+          "text": "可能",
+          "count": 114
+        },
+        {
+          "text": "那個",
+          "count": 96
+        },
+        {
+          "text": "不是",
+          "count": 93
+        },
+        {
+          "text": "其實",
+          "count": 89
+        },
+        {
+          "text": "這樣子",
+          "count": 85
+        },
+        {
+          "text": "然後",
+          "count": 84
+        },
+        {
+          "text": "真的",
+          "count": 82
+        }
+      ],
+      "metrics": {
+        "host_chinese_chars": 24252,
+        "host_chars_per_stream_minute": 144.4,
+        "host_chars_per_turn_minute": 243.55,
+        "host_chars_per_word_minute": 266.56,
+        "classified_share_of_recognized_word_time": 0.9253,
+        "pause_median_seconds": 1.02
+      }
+    },
     {
       "id": "xg_uz59fcgI",
       "episode": "257.5",
@@ -6584,78 +6906,78 @@
     }
   ],
   "summary": {
-    "video_count": 19,
-    "total_seconds": 194697,
-    "total_host_chinese_chars": 346931,
-    "total_host_word_seconds": 76947.43,
-    "asr_seconds": 14477.729999999998,
+    "video_count": 20,
+    "total_seconds": 204774,
+    "total_host_chinese_chars": 371183,
+    "total_host_word_seconds": 82406.25,
+    "asr_seconds": 14784.699999999997,
     "pilot_audio_seconds": 1800,
     "pilot_transcription_seconds": 131.29,
-    "qa_clip_seconds": 1710.0,
-    "qa_mean_text_agreement": 0.8265,
+    "qa_clip_seconds": 1800.0,
+    "qa_mean_text_agreement": 0.8198,
     "qa_human_listening_completed": false,
     "speaker_identity_human_confirmed": false
   },
   "phrases": [
     {
       "text": "就是",
-      "count": 2964,
-      "per1000": 8.54
+      "count": 3148,
+      "per1000": 8.48
     },
     {
       "text": "然後",
-      "count": 1519,
-      "per1000": 4.38
-    },
-    {
-      "text": "這樣子",
-      "count": 1429,
-      "per1000": 4.12
+      "count": 1603,
+      "per1000": 4.32
     },
     {
       "text": "可能",
-      "count": 1403,
-      "per1000": 4.04
+      "count": 1517,
+      "per1000": 4.09
+    },
+    {
+      "text": "這樣子",
+      "count": 1514,
+      "per1000": 4.08
     },
     {
       "text": "那個",
-      "count": 1401,
-      "per1000": 4.04
+      "count": 1497,
+      "per1000": 4.03
     },
     {
       "text": "真的",
-      "count": 1186,
+      "count": 1268,
       "per1000": 3.42
     },
     {
       "text": "其實",
-      "count": 1079,
-      "per1000": 3.11
+      "count": 1168,
+      "per1000": 3.15
     },
     {
       "text": "可是",
-      "count": 979,
-      "per1000": 2.82
+      "count": 1041,
+      "per1000": 2.8
     },
     {
       "text": "不是",
-      "count": 945,
-      "per1000": 2.72
+      "count": 1038,
+      "per1000": 2.8
     },
     {
       "text": "所以",
-      "count": 806,
-      "per1000": 2.32
+      "count": 871,
+      "per1000": 2.35
     },
     {
       "text": "因為",
-      "count": 758,
-      "per1000": 2.18
+      "count": 839,
+      "per1000": 2.26
     },
     {
       "text": "我覺得",
-      "count": 725,
-      "per1000": 2.09
+      "count": 769,
+      "per1000": 2.07
     }
   ]
 }
